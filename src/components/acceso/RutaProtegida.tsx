@@ -14,11 +14,11 @@ import { ModalAcceso } from './ModalAcceso';
 function PuertaDeAcceso() {
   const navigate = useNavigate();
   const [abierta, setAbierta] = useState(true);
-  const huellaPendiente = useRef<string | null>(null);
+  const emailPendiente = useRef<string | null>(null);
 
   // Se resuelve cuando el modal terminó de irse, para no cortar su animación de salida.
   const alTerminarSalida = () => {
-    if (huellaPendiente.current) guardarAcceso(huellaPendiente.current);
+    if (emailPendiente.current) guardarAcceso(emailPendiente.current);
     else navigate('/', { replace: true });
   };
 
@@ -30,8 +30,8 @@ function PuertaDeAcceso() {
       <AnimatePresence onExitComplete={alTerminarSalida}>
         {abierta && (
           <ModalAcceso
-            onValidada={(huella) => {
-              huellaPendiente.current = huella;
+            onValidada={(email) => {
+              emailPendiente.current = email;
               setAbierta(false);
             }}
             onCerrar={() => setAbierta(false)}

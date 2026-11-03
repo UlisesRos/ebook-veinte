@@ -18,7 +18,7 @@ type Fase = 'form' | 'no-registrada' | 'ok';
 
 const MENSAJES_ERROR = {
   invalido: 'Revisá el email: parece que falta algo, por ejemplo la @ o el dominio.',
-  error: 'No pudimos verificar tu email en este navegador. Probá abrir el ebook desde Chrome o Safari actualizado.',
+  error: 'No pudimos verificar tu email en este momento. Revisá tu conexión y probá de nuevo en unos minutos.',
 } as const;
 
 const estiloBoton =
@@ -105,7 +105,7 @@ function VistaForm({
   emailInicial: string;
   enfocarInput: boolean;
   onNoRegistrada: (email: string) => void;
-  onValidada: (huella: string) => void;
+  onValidada: (email: string) => void;
 }) {
   const ayudaId = useId();
   const errorId = useId();
@@ -135,7 +135,7 @@ function VistaForm({
     const resultado = await verificarEmail(email);
     setVerificando(false);
 
-    if (resultado.estado === 'ok') return onValidada(resultado.huella);
+    if (resultado.estado === 'ok') return onValidada(resultado.email);
     if (resultado.estado === 'no-registrada') return onNoRegistrada(email.trim());
 
     setError(MENSAJES_ERROR[resultado.estado]);
@@ -324,7 +324,7 @@ export function ModalAcceso({
   onValidada,
   onCerrar,
 }: {
-  onValidada: (huella: string) => void;
+  onValidada: (email: string) => void;
   onCerrar: () => void;
 }) {
   const reduce = useReducedMotion();
@@ -384,11 +384,11 @@ export function ModalAcceso({
 
   useEffect(() => () => window.clearTimeout(temporizador.current), []);
 
-  function alValidar(huella: string) {
+  function alValidar(email: string) {
     bloqueado.current = true;
     setFase('ok');
     // Se muestra el "listo" un instante antes de pasar al módulo.
-    temporizador.current = window.setTimeout(() => onValidada(huella), reduce ? 400 : 900);
+    temporizador.current = window.setTimeout(() => onValidada(email), reduce ? 400 : 900);
   }
 
   function cerrar() {

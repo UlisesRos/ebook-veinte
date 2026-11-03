@@ -1,37 +1,41 @@
-# Lista de alumnas
+# Alumnas del ebook
 
-Quién puede entrar a los módulos del ebook. Sin contraseña: la persona escribe su
-email y, si figura acá, ingresa y queda guardado en su dispositivo.
+Quién puede entrar a los módulos. Sin contraseña: la persona escribe su email y, si
+figura en la lista, ingresa y queda guardado en su dispositivo.
 
-## Cómo cargar o quitar a alguien
+## Dónde se administra
 
-1. Abrí `alumnas/alumnas.csv` (con Excel, Google Sheets o el bloc de notas).
-   Si todavía no existe, copiá `alumnas.ejemplo.csv` con ese nombre.
-2. Una fila por persona, con estas columnas: `nombre`, `apellido`, `email`, `celular`.
-   Para quitar a alguien, borrá su fila.
-3. Guardá como **CSV** y corré:
+En el **panel de Veinte** (`/admin`, el mismo login de los productos), pestaña
+**Alumnas del ebook**. Ahí Mar puede:
 
-   ```bash
-   npm run alumnas
-   ```
+- **Agregar** una alumna (nombre, email y, si quiere, apellido y celular).
+- **Editar** (por ejemplo, corregir un email mal tipeado).
+- **Quitar** a quien ya no va. Pierde el acceso la próxima vez que abra el ebook.
+- **Importar** varias juntas: copia las filas de Excel o Google Sheets (columnas: nombre,
+  apellido, email, celular) y las pega. Avisa cuáles ya estaban y cuáles tienen errores.
 
-4. Subí **solo** `src/data/accesos.json` (commit + push). Vercel publica solo en ~1 minuto.
+Los cambios se aplican al instante, sin publicar nada.
 
-## Qué viaja al sitio y qué no
+## Cómo funciona por dentro
 
-- `alumnas/alumnas.csv` (nombres, celulares, emails) **no se sube a GitHub**: está en
-  `.gitignore`. El repositorio es público, así que esta lista nunca debe subirse.
-- `src/data/accesos.json` solo contiene huellas (hash) de los emails. No se puede leer
-  un email a partir de ahí.
-- Guardá una copia de `alumnas.csv` en un lugar seguro (Drive, por ejemplo): vive
-  únicamente en tu computadora.
+- La lista vive en Supabase (tabla `alumnas`, definida en `supabase/alumnas.sql` del repo
+  de Veinte). Solo las cuentas admin pueden leerla o modificarla.
+- El ebook no descarga la lista: solo le pregunta a Supabase "¿este email está habilitado?"
+  (función `email_habilitado`) y recibe sí o no. Ver `src/lib/acceso.ts`.
+- Con un email ya aceptado se entra directo; en segundo plano se revalida al abrir el sitio
+  y cada 30 minutos que la pestaña vuelve a estar a la vista. Si Supabase no responde, quien
+  ya había ingresado no queda afuera.
+- Es un portero, no una caja fuerte: el contenido sigue viajando al navegador.
 
-## Detalles útiles
+## Configuración
 
-- Da igual mayúsculas o espacios de más: `  Maria@Gmail.com ` y `maria@gmail.com` son lo mismo.
-- Si alguien se registró con un email y después escribe otro, no va a entrar: tiene que
-  usar el que figura en la lista.
-- Quitar a alguien le cierra el acceso en la próxima visita (después de publicar), aunque
-  ya hubiera ingresado antes.
-- Mientras trabajás en local podés saltear el control creando `.env.local` con
-  `VITE_ACCESO_ABIERTO=1`. Solo funciona con `npm run dev`; en producción se ignora.
+El ebook necesita las mismas variables que Veinte (ver `.env.example`):
+`VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY`, también cargadas en el proyecto de Vercel
+del ebook. Para trabajar en local sin pedir email, `.env.local` con `VITE_ACCESO_ABIERTO=1`
+(solo vale con `npm run dev`).
+
+## Archivos de esta carpeta
+
+- `alumnas.ejemplo.csv`: formato de ejemplo para importar.
+- `alumnas.csv` (no se sube a GitHub, el repo es público): copia local de la lista, solo
+  para importarla.

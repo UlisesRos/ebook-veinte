@@ -7,7 +7,6 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
-    "alumnas": "node scripts/generar-accesos.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
