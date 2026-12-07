@@ -38,6 +38,8 @@ import { Module18 } from './pages/Module18';
 import { Module18Practica } from './pages/Module18Practica';
 import { Module19 } from './pages/Module19';
 import { Module19Practica } from './pages/Module19Practica';
+import { Module20 } from './pages/Module20';
+import { Module20Practica } from './pages/Module20Practica';
 import { Module1Practica } from './pages/Module1Practica';
 import { Module2Practica } from './pages/Module2Practica';
 
@@ -86,6 +88,8 @@ function App() {
             <Route path="module18/practica" element={<Module18Practica />} />
             <Route path="module19" element={<Module19 />} />
             <Route path="module19/practica" element={<Module19Practica />} />
+            <Route path="module20" element={<Module20 />} />
+            <Route path="module20/practica" element={<Module20Practica />} />
           </Route>
         </Route>
       </Routes>
