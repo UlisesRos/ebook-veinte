@@ -8,6 +8,7 @@ export const ROSE = '#bd7880';
 export const BLUSH = '#ffd9d9';
 export const GOLD = '#c79a4b';
 export const CREAM_WARM = '#fff2e6';
+export const BROWN = '#6b4a3a';
 
 /* Acento universal del proyecto (se mantiene en todos los módulos) + acentos navideños propios. */
 export const ACCENT = '#9B4B57';

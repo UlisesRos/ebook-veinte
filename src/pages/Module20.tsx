@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { AnimatePresence, motion, MotionConfig, useScroll, useTransform } from 'framer-motion';
 import { ArrowRight, Heart, Ribbon, Scissors, Sparkles, Tag, Layers } from 'lucide-react';
 import { Rise, SectionHead } from '../components/ModuloUI';
-import { Acebo, Bolita, GuirnaldaDivider, Nieve } from '../components/Navidad20UI';
+import { Acebo, Baston, Bolita, Campana, GuirnaldaDivider, LazoGrande, Lucecitas, Nieve, Pina, Regalito, Sticker } from '../components/Navidad20UI';
 import { CarruselModulo20Teoria } from '../components/CarruselModulo20Teoria';
 import { ESTILOS, GOLD, PALETAS, PINE, WINE } from '../lib/navidad20';
 
@@ -280,6 +280,9 @@ export function Module20() {
                 transition={{ duration: 1.5, delay: 0.15, ease }}
               />
             </motion.div>
+            <Sticker className="absolute -top-5 -right-3 sm:-top-6 sm:-right-6 z-10" rotate={14} delay={1.1}>
+              <LazoGrande size={52} />
+            </Sticker>
             <motion.figcaption
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
@@ -374,9 +377,14 @@ export function Module20() {
               </p>
             </Rise>
 
-            <Rise>
-              <ComponerTelas />
-            </Rise>
+            <div className="relative">
+              <Rise>
+                <ComponerTelas />
+              </Rise>
+              <Sticker className="hidden sm:block absolute -top-4 -right-4 z-10" rotate={-10} delay={0.3}>
+                <Baston size={32} />
+              </Sticker>
+            </div>
 
             <div className="mt-6 space-y-0">
               {RECOMENDACIONES_TELAS.map((r, i) => (
@@ -389,7 +397,10 @@ export function Module20() {
               ))}
             </div>
 
-            <Rise className="mt-8 bg-dark text-cream px-7 py-7 text-center" delay={0.1}>
+            <Rise className="mt-8" delay={0.08}>
+              <Lucecitas count={7} />
+            </Rise>
+            <Rise className="mt-3 bg-dark text-cream px-7 py-7 text-center" delay={0.1}>
               <p className="font-display italic text-cream leading-snug" style={{ fontSize: 'clamp(1.15rem, 3.2vw, 1.7rem)', fontWeight: 400 }}>
                 La armonía no significa que todo deba ser igual.
               </p>
@@ -462,12 +473,17 @@ export function Module20() {
               </ul>
             </Rise>
 
-            <Rise className="mt-8 bg-white px-7 py-7 text-center" delay={0.1} style={OUTLINE}>
-              <Sparkles size={18} strokeWidth={1.6} className="mx-auto mb-3" style={{ color: ACCENT }} />
-              <p className="font-display italic text-dark leading-snug" style={{ fontSize: 'clamp(1.1rem, 3vw, 1.5rem)', fontWeight: 400 }}>
-                A veces, un único detalle bien elegido<br />tiene más fuerza que muchos adornos juntos.
-              </p>
-            </Rise>
+            <div className="relative mt-8">
+              <Rise className="bg-white px-7 py-7 text-center" delay={0.1} style={OUTLINE}>
+                <Sparkles size={18} strokeWidth={1.6} className="mx-auto mb-3" style={{ color: ACCENT }} />
+                <p className="font-display italic text-dark leading-snug" style={{ fontSize: 'clamp(1.1rem, 3vw, 1.5rem)', fontWeight: 400 }}>
+                  A veces, un único detalle bien elegido<br />tiene más fuerza que muchos adornos juntos.
+                </p>
+              </Rise>
+              <Sticker className="hidden sm:block absolute -top-4 -left-4 z-10" rotate={11} delay={0.3}>
+                <Regalito size={32} />
+              </Sticker>
+            </div>
 
             <Rise className="mt-4 bg-dark text-cream px-7 py-7 text-center" delay={0.15}>
               <p className="text-xs tracking-[0.2em] uppercase font-bold text-cream/40 mb-3">Las terminaciones también cuentan</p>
@@ -491,11 +507,16 @@ export function Module20() {
                 año — ahora, a la práctica.
               </p>
             </Rise>
+            <Rise delay={0.08}>
+              <Lucecitas count={9} />
+            </Rise>
             <Rise delay={0.12} className="flex items-center justify-center gap-3">
+              <Pina size={20} className="hidden sm:block shrink-0" />
               <Heart size={19} strokeWidth={1.6} className="shrink-0" style={{ color: ACCENT }} />
               <p className="font-display italic text-dark leading-snug" style={{ fontSize: 'clamp(1.2rem, 3.5vw, 1.8rem)', fontWeight: 400 }}>
                 Feliz cierre de año, con mucha costura.
               </p>
+              <Campana size={22} className="hidden sm:block shrink-0" />
             </Rise>
             <Rise delay={0.2} className="pt-3">
               <Link
